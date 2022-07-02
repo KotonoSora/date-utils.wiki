@@ -1,24 +1,37 @@
-# Date Utils
+<div align="center">
+<h1>Date Utils</h1>
 
-> A small tool calculator calendar in month
+<p>
+A small tool calculator calendar in month
+</p>
 
-## Table of Contents
+[package]: https://www.npmjs.com/package/@kotonosora-tech/date-utils
+[version-badge]: https://img.shields.io/npm/v/@kotonosora-tech/date-utils
+[license]: https://github.com/KotonoSora/date-utils/blob/master/LICENSE
+[license-badge]: https://img.shields.io/github/license/KotonoSora/date-utils?color=b
+
+[![version][version-badge]][package]
+[![MIT License][license-badge]][license]
+
+</div>
+
+<hr />
+
+<details><summary>Table of Contents</summary><p>
 
 - [Installation](#installation)
 - [Features](#features)
   - [Get Key Month](#get-key-month)
-  - [Get List Date](#get-list-date)
   - [Get Page Month](#get-page-month)
-  - [Props](#Props)
-- [License](#license)
+- [Authors](#authors)
+- [LICENSE](#license)
+</p></details>
 
 ## Installation
 
 ```shell
-npm install @kotonosora-tech/date-utils
-```
-
-```shell
+npm install @kotonosora-tech/date-utils --save
+# or with yarn
 yarn add @kotonosora-tech/date-utils
 ```
 
@@ -29,73 +42,37 @@ yarn add @kotonosora-tech/date-utils
 > Return from date, to date available of month by select day, month start date, action change start date and holidays in a round year
 
 ```javascript
-getKeyMonth(param: IGetKeyMonth): IKeymonth
+getKeyMonthFromToDate(param);
 ```
 
-Example:
+<details><summary>Example:</summary><p>
 
 ```javascript
-import moment from "moment";
-import {
-    getKeyMonth,
-    IGetKeyMonth,
-    START_DATE_ACTION,
-    IKeymonth
-} from "@kotonosora-tech/date-utils";
+import { getKeyMonthFromToDate, DateKeyFormat, MonthlyStartDateAction } from '@kotonosora-tech/date-utils';
 
 const holidays: string[] = [
-    '2020-01-01',
-    '2020-04-30',
-    '2020-05-01',
-    '2020-09-02',
+  '2020-01-01',
+  '2020-04-30',
+  '2020-05-01',
+  '2020-09-02',
 ]
 
-const param: IGetKeyMonth = {
-    initDate: moment.utc('2020-01-24').format('YYYY-MM-DD'),
-    monthStartDate: 1,
-    monthStartDateAction: START_DATE_ACTION.NO_CHANGE,
-    holidayData: holidays
-};
-
-const result: IKeymonth = getKeyMonth(param);
+const result = getKeyMonthFromToDate(
+  new Date(),
+  1,
+  MonthlyStartDateAction.NoChange,
+  holidays
+);
 
 /**
-result = {
-    keyMonth: '2020-01-01-2020-01-31',
-    fromDate: '2020-01-01',
-    toDate: '2020-01-31'
+{
+  keyMonth: '2022-07-01-2022-07-31',
+  fromDate: '2022-07-01',
+  toDate: '2022-07-31'
 }
 * /
 ```
-
-### Get List Date
-
-> Return list string format `YYYY-MM-DD` by from, to date
-
-```javascript
-getListDate(fromDate: string, toDate: string): string[]
-```
-
-Example:
-
-```javascript
-import {getListDate} from "@kotonosora-tech/date-utils";
-
-const fromDate: string = '2020-07-01';
-const toDate: string = '2020-07-05';
-
-let result: string[] = getListDate(fromDate, toDate);
-
-/**
-result = [
-    '2020-07-01',
-    '2020-07-02',
-    '2020-07-03',
-    '2020-07-04',
-    '2020-07-05'
-];
-* /
-```
+</p></details>
 
 ### Get Page Month
 
@@ -105,44 +82,31 @@ result = [
 getPageMonth(param: IPageMonth): string[]
 ```
 
-Example:
+<details><summary>Example:</summary><p>
 
 ```javascript
 import {getPageMonth, FIRST_DAY_OF_WEEK} from "@kotonosora-tech/date-utils";
 
-let param: IPageMonth = {
-    firstDayOfWeek: FIRST_DAY_OF_WEEK.MONDAY,
-    fromDate: '2020-06-10',
-    toDate: '2020-07-09'
-};
-
-let result: string[] = getPageMonth(param);
+let result: string[] = getPageMonth(
+  FIRST_DAY_OF_WEEK.MONDAY,
+  new Date(2020, 6, 10),
+  new Date(2020, 7, 5)
+);
 
 /**
 result = [
-    '2020-06-08',
-    '2020-06-09',
-    ...
-    '2020-07-11',
-    '2020-07-12'
+  '2020-06-08',
+  '2020-06-09',
+  ...
+  '2020-07-11',
+  '2020-07-12'
 ];
 * /
 ```
+</p></details>
 
-### Props
-
-| Props                  | Options                                                   | Default | Description                                          |
-| ---------------------- | --------------------------------------------------------- | ------- | ---------------------------------------------------- |
-| `firstDayOfWeek`       | `FIRST_DAY_OF_WEEK`: `MONDAY`, `SUNDAY`                   | `NULL`  | Day start of week                                    |
-| `fromDate`             | `string`                                                  | `NULL`  | Date start (format: `YYYY-MM-DD`)                    |
-| `toDate`               | `string`                                                  | `NULL`  | Date end (format: `YYYY-MM-DD`)                      |
-| `keyMonth`             | `string`                                                  | `NULL`  | `fromDate-toDate` (format: `YYYY-MM-DD-YYYY-MM-DD`)  |
-| `initDate`             | `string`                                                  | `NULL`  | Current date or selected date (format: `YYYY-MM-DD`) |
-| `holidayData`          | `string[]`                                                | `NULL`  | List holidays using (holiday format: `YYYY-MM-DD`)   |
-| `monthStartDate`       | `number`                                                  | `NULL`  | Date in month from `1` to `31`, last day is `32`     |
-| `monthStartDateAction` | `START_DATE_ACTION`: `NO_CHANGE`, `PREVIOUS`, `NEXT_WEEK` | `NULL`  | Date in month from `1` to `31`, last day is `32`     |
+## Authors
+[Nguyễn Duy Thắng](https://kotonosora.dev)
 
 ## License
-
-- **[MIT license](./LICENSE)**
-- Copyright (c) 2020 [Nguyễn Duy Thắng](https://kotonosora.dev 'My CV Online').
+[MIT](LICENSE)
